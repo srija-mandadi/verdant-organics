@@ -29,13 +29,42 @@ function useGoCategories() {
 function Header() {
   const { count, setOpen } = useCart()
   const [menu, setMenu] = useState(false)
+  const { pathname, search } = useLocation()
+  const navigate = useNavigate()
   const goCategories = useGoCategories()
+
+  const submitSearch = (event) => {
+    event.preventDefault()
+    const params = new URLSearchParams(pathname === '/shop' ? search : '')
+    const query = new FormData(event.currentTarget).get('q')?.toString().trim() || ''
+    if (query) params.set('q', query)
+    else params.delete('q')
+    const queryString = params.toString()
+    navigate(queryString ? `/shop?${queryString}` : '/shop')
+    setMenu(false)
+  }
+
   return (
     <header className="header">
       <div className="wrap header-row">
         <Link to="/" className="logo" aria-label="Verdant home">
   <img src={logo} alt="Verdant" className="logo-img" />
 </Link>
+        <form key={search} className="header-search" role="search" onSubmit={submitSearch}>
+          <input
+            type="search"
+            name="q"
+            aria-label="Search products"
+            placeholder="Search products"
+            defaultValue={new URLSearchParams(search).get('q') || ''}
+          />
+          <button type="submit" aria-label="Search products">
+            <svg aria-hidden="true" viewBox="0 0 20 20">
+              <circle cx="8.5" cy="8.5" r="5.5" />
+              <path d="m13 13 4 4" />
+            </svg>
+          </button>
+        </form>
         <nav className={'nav' + (menu ? ' open' : '')}>
           {nav.map(([to, label]) =>
             to === '#categories' ? (

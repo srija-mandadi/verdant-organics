@@ -14,12 +14,13 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const location = useLocation()
   return (
     <Layout>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/shop" element={<Shop />} />
+        <Route path="/shop" element={<Shop key={location.search} />} />
         <Route path="/products/:slug" element={<Product />} />
         <Route path="/weekly-boxes" element={<WeeklyBoxes />} />
         <Route path="/about" element={<About />} />
