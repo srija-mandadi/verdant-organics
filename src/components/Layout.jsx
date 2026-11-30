@@ -140,7 +140,7 @@ function Footer() {
             className="footer-logo-link"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
-            <img src={logo} alt="Verdant" className="footer-logo" />
+            <img src={logo} alt="Verdant" className="logo-img footer-logo" />
           </Link>
           <p className="on-dark">Seasonal groceries, freshly packed for everyday living.</p>
         </div>

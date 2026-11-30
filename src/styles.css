@@ -737,7 +737,7 @@ header,
 .footer {
   background: #15301f;
   color: #e7f0e4;
-  padding: 3rem  1rem;
+  padding: 3rem 0;
 }
 
 .footer .logo {
@@ -745,12 +745,8 @@ header,
 }
 
 .footer-logo {
-  height: 64px;
-  width: auto;
-  display: block;
   filter: brightness(0) invert(1);
   margin-bottom: 16px;
-  margin-left: -10px;
 }
 
 .footer-grid {
