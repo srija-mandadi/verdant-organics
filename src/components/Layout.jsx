@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useCart } from '../CartContext.jsx'
 import { FREE_DELIVERY_MIN, inr } from '../data.js'
-import Newsletter from './Newsletter.jsx'
 
 const nav = [
   ['/shop', 'Shop'],
@@ -134,7 +133,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-grid">
-        <div>
+        <div className="footer-brand">
           <Link
             to="/"
             className="footer-logo-link"
@@ -163,10 +162,6 @@ function Footer() {
           <Link to="/returns-refunds">Returns & Refunds</Link>
           <Link to="/privacy">Privacy Policy</Link>
           <Link to="/terms">Terms & Conditions</Link>
-        </div>
-        <div className="footer-news">
-          <h4>Get 10% off your first order</h4>
-          <Newsletter dark />
         </div>
       </div>
       <div className="wrap footer-base">

@@ -9,7 +9,7 @@ export default function Newsletter({ dark = false }) {
   return (
     <form className="news" onSubmit={submit}>
       <input type="email" required placeholder="Email address" aria-label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <button className="btn light" type="submit">Subscribe</button>
+      <button className="btn light news-submit" type="submit">Subscribe</button>
     </form>
   )
 }
