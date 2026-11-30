@@ -5,8 +5,10 @@ import ProductCard from '../components/ProductCard.jsx'
 
 export default function Shop() {
   const [params] = useSearchParams()
-  const [q, setQ] = useState('')
-  const [cat, setCat] = useState(params.get('category') || '')
+  const query = params.get('q') || ''
+  const category = params.get('category') || ''
+  const [q, setQ] = useState(query)
+  const [cat, setCat] = useState(category)
   const [min, setMin] = useState('')
   const [max, setMax] = useState('')
   const [rating, setRating] = useState('')
