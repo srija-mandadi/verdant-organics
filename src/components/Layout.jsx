@@ -47,39 +47,43 @@ function Header() {
   return (
     <header className="header">
       <div className="wrap header-row">
-        <Link to="/" className="logo" aria-label="Verdant home">
-  <img src={logo} alt="Verdant" className="logo-img" />
-</Link>
-        <form key={search} className="header-search" role="search" onSubmit={submitSearch}>
-          <input
-            type="search"
-            name="q"
-            aria-label="Search products"
-            placeholder="Search products"
-            defaultValue={new URLSearchParams(search).get('q') || ''}
-          />
-          <button type="submit" aria-label="Search products">
-            <svg aria-hidden="true" viewBox="0 0 20 20">
-              <circle cx="8.5" cy="8.5" r="5.5" />
-              <path d="m13 13 4 4" />
-            </svg>
+        <div className="header-main">
+          <Link to="/" className="logo" aria-label="Verdant home">
+            <img src={logo} alt="Verdant" className="logo-img" />
+          </Link>
+          <form key={search} className="header-search" role="search" onSubmit={submitSearch}>
+            <input
+              type="search"
+              name="q"
+              aria-label="Search products"
+              placeholder="Search products"
+              defaultValue={new URLSearchParams(search).get('q') || ''}
+            />
+            <button type="submit" aria-label="Search products">
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <circle cx="8.5" cy="8.5" r="5.5" />
+                <path d="m13 13 4 4" />
+              </svg>
+            </button>
+          </form>
+          <button className="cart-btn" onClick={() => setOpen(true)} aria-label={`Open basket, ${count} items`}>
+            Basket <span className="badge">{count}</span>
           </button>
-        </form>
-        <nav className={'nav' + (menu ? ' open' : '')}>
-          {nav.map(([to, label]) =>
-            to === '#categories' ? (
-              <a key={label} href="#categories" onClick={(e) => { goCategories(e); setMenu(false) }}>{label}</a>
-            ) : (
-              <NavLink key={label} to={to} onClick={() => setMenu(false)}>{label}</NavLink>
-            )
-          )}
-        </nav>
-        <button className="cart-btn" onClick={() => setOpen(true)} aria-label={`Open basket, ${count} items`}>
-          Basket <span className="badge">{count}</span>
-        </button>
-        <button className="burger" onClick={() => setMenu((m) => !m)} aria-label="Toggle menu" aria-expanded={menu}>
-          <span /><span />
-        </button>
+          <button className="burger" onClick={() => setMenu((m) => !m)} aria-label="Toggle menu" aria-expanded={menu}>
+            <span /><span />
+          </button>
+        </div>
+        <div className="header-nav-row">
+          <nav className={'nav' + (menu ? ' open' : '')}>
+            {nav.map(([to, label]) =>
+              to === '#categories' ? (
+                <a key={label} href="#categories" onClick={(e) => { goCategories(e); setMenu(false) }}>{label}</a>
+              ) : (
+                <NavLink key={label} to={to} onClick={() => setMenu(false)}>{label}</NavLink>
+              )
+            )}
+          </nav>
+        </div>
       </div>
     </header>
   )
