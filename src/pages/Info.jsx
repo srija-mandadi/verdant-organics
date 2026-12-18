@@ -1,18 +1,129 @@
 import { Link } from 'react-router-dom'
 import { faqs } from '../data.js'
+import vegetables from '../assets/images/Categories/Vegtables-Verdant.webp'
+import './About.css'
 
 const Draft = ({ children }) => <p><span className="draft">Draft</span> {children}</p>
 
 export function About() {
   return (
-    <div className="wrap section narrow">
-      <h1 className="h1-dark">Thoughtful food. Everyday living.</h1>
-      <Draft>Verdant is an Indian grocery brand being built around seasonal food and transparent sourcing. Our founder story, launch year and operating locations will be added after verification.</Draft>
-      <h2>Our approach</h2>
-      <Draft>We aim to make everyday grocery shopping simpler with clear pack sizes, ingredient information and practical storage guidance. Supplier standards and final product claims require approval.</Draft>
-      <h2>Our people</h2>
-      <Draft>Add the founder story and farmer partnerships here. Do not publish invented farm names, locations or certification claims.</Draft>
-    </div>
+    <article className="about-page">
+      <section className="about-hero">
+        <div className="about-wrap">
+          <span className="about-eyebrow">Our Story</span>
+          <h1>Rooted in honesty,<br />built for Indian kitchens.</h1>
+          <p>
+            Verdant Organics began with a quiet frustration: buying everyday groceries had become too
+            cluttered, too opaque, and too disconnected from where food actually comes from. We're
+            building a calmer, clearer way to stock your kitchen—one honest detail at a time.
+          </p>
+        </div>
+      </section>
+
+      <section className="about-wrap about-philosophy">
+        <div className="about-photo">
+          <img src={vegetables} alt="Freshly harvested produce arranged neatly" />
+        </div>
+        <div className="about-copy">
+          <span className="about-eyebrow">Why we exist</span>
+          <h2>Less noise on the label. More care inside the crate.</h2>
+          <p>
+            Modern grocery aisles are full of vague buzzwords and inflated promises. We prefer to do
+            the opposite—strip away the unnecessary jargon and focus on what genuinely matters:
+            practical sourcing, clear storage advice, and food that fits the rhythm of real home cooking.
+          </p>
+          <p>
+            Whether it's a staple you reach for every morning or a seasonal ingredient you're trying
+            for the first time, we believe you should always know what you're bringing into your home
+            and how to keep it at its best.
+          </p>
+          <blockquote>
+            "Good grocery stewardship isn't about perfection—it's about being transparent about every
+            choice along the way."
+          </blockquote>
+        </div>
+      </section>
+
+      <section className="about-commitments">
+        <div className="about-wrap about-commitments-grid">
+          <div className="about-commitments-intro">
+            <span className="about-eyebrow">What we stand for</span>
+            <h2>A slower, clearer standard for everyday food.</h2>
+            <p>
+              Instead of chasing trends or inflating claims, we hold ourselves to a few practical
+              commitments across everything we build.
+            </p>
+          </div>
+          <div className="about-commitment-list">
+            <div>
+              <h3>No inflated claims</h3>
+              <p>
+                If a farm detail, certification, or sourcing note hasn't been properly verified, we
+                don't publish it. Honesty beats marketing copy.
+              </p>
+            </div>
+            <div>
+              <h3>Calm over clutter</h3>
+              <p>
+                We deliberately keep our range focused on ingredients people actually cook with—making
+                decisions lighter and less overwhelming.
+              </p>
+            </div>
+            <div>
+              <h3>Built to grow responsibly</h3>
+              <p>
+                Every supplier partnership, packaging change, and storage guide is refined gradually
+                so quality keeps pace as we expand.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-wrap about-principles">
+        <div className="about-principles-heading">
+          <div>
+            <span className="about-eyebrow">Our principles</span>
+            <h2>Small decisions that add up.</h2>
+          </div>
+          <p>
+            We treat sustainability as an ongoing practice—reducing waste where we can without
+            compromising food safety.
+          </p>
+        </div>
+        <div className="about-principle-cards">
+          <div>
+            <h3>Right-sized packing</h3>
+            <p>
+              Oversized boxes and unnecessary fillers create avoidable waste. We match each order to
+              practical protection, favouring reusable and recyclable materials wherever possible.
+            </p>
+          </div>
+          <div>
+            <h3>Kitchen longevity</h3>
+            <p>
+              Food waste often happens after delivery. By sharing straightforward storage tips and
+              realistic pack sizes, we help you use what you buy before it spoils.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-wrap about-partners">
+        <div>
+          <span className="about-eyebrow">Our people &amp; partners</span>
+          <h2>A story we're writing in the open.</h2>
+          <p>
+            Verdant is built by people who care deeply about thoughtful food and honest commerce. As
+            our grower partnerships, launch milestones, and operating regions are finalized, we'll
+            publish the verified details right here—no invented farm names, no exaggerated claims.
+          </p>
+        </div>
+        <div className="about-partners-action">
+          <Link className="about-button" to="/contact">Get in Touch</Link>
+        </div>
+      </section>
+    </article>
   )
 }
 
